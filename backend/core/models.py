@@ -30,28 +30,62 @@ class Scolarite(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
 
 
+# class Module(models.Model):
+#     code = models.CharField(max_length=20, unique=True)
+#     nom = models.CharField(max_length=100)
+#     coefficient = models.PositiveIntegerField(default=1)
+#     niveau = models.CharField(max_length=2, choices=NIVEAUX)
+#     filiere = models.CharField(max_length=4, choices=FILIERES)
+
+#     def __str__(self):
+#         return self.nom
+
+
+# class Note(models.Model):
+#     TYPES = [('DEVOIR_ECRIT', 'Devoir écrit'),
+#              ('DEVOIR_PRATIQUE', 'Devoir pratique'),
+#              ('EXAMEN', 'Examen')]
+#     etudiant = models.ForeignKey(Etudiant, on_delete=models.CASCADE, related_name='notes')
+#     module = models.ForeignKey(Module, on_delete=models.CASCADE)
+#     type = models.CharField(max_length=20, choices=TYPES)
+#     valeur = models.DecimalField(max_digits=4, decimal_places=2)
+
+#     class Meta:
+#         unique_together = ('etudiant', 'module', 'type')
+
 class Module(models.Model):
-    code = models.CharField(max_length=20, unique=True)
-    nom = models.CharField(max_length=100)
-    coefficient = models.PositiveIntegerField(default=1)
-    niveau = models.CharField(max_length=2, choices=NIVEAUX)
-    filiere = models.CharField(max_length=4, choices=FILIERES)
+    code = models.CharField(max_length=20, unique=True)        # ex. DPR5
+    nom = models.CharField(max_length=150)                     # ex. Développement Personnel
+    semestre = models.CharField(max_length=10)                  # ex. S5
+    niveau = models.CharField(max_length=10, choices=NIVEAUX)
+    # vide = module commun à toutes les filières du niveau
+    filiere = models.CharField(max_length=10, choices=FILIERES, blank=True)
 
     def __str__(self):
-        return self.nom
+        return f"{self.code} - {self.nom}"
+
+
+class Matiere(models.Model):
+    module = models.ForeignKey(Module, on_delete=models.CASCADE, related_name='matieres')
+    code = models.CharField(max_length=20, unique=True)        # ex. DPR510
+    nom = models.CharField(max_length=150)                     # ex. Communication
+    credit = models.PositiveIntegerField(default=1)
+
+    def __str__(self):
+        return f"{self.code} - {self.nom}"
 
 
 class Note(models.Model):
     TYPES = [('DEVOIR_ECRIT', 'Devoir écrit'),
-             ('DEVOIR_PRATIQUE', 'Devoir pratique'),
-             ('EXAMEN', 'Examen')]
+            ('DEVOIR_PRATIQUE', 'Devoir pratique'),
+            ('EXAMEN', 'Examen')]
     etudiant = models.ForeignKey(Etudiant, on_delete=models.CASCADE, related_name='notes')
-    module = models.ForeignKey(Module, on_delete=models.CASCADE)
+    matiere = models.ForeignKey(Matiere, on_delete=models.CASCADE)
     type = models.CharField(max_length=20, choices=TYPES)
     valeur = models.DecimalField(max_digits=4, decimal_places=2)
 
     class Meta:
-        unique_together = ('etudiant', 'module', 'type')
+        unique_together = ('etudiant', 'matiere', 'type')
 
 
 class PeriodeReclamation(models.Model):
