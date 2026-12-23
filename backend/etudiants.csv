@@ -1,0 +1,5 @@
+﻿matricule,nom,prenom,email,nni,niveau,filiere
+E001,Ahmed,Mohamed,ahmed@example.com,1111111111,L3,DSI
+E002,Mariem,Salem,mariem@example.com,2222222222,L3,RSS
+E003,Sidi,Ali,sidi@example.com,3333333333,M1,CS
+E004,Test,Erreur,erreur@example.com,4444444444,L3,CS
