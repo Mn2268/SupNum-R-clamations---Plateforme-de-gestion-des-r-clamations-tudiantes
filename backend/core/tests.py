@@ -35,3 +35,21 @@ class ParcoursTest(TestCase):
         self.assertEqual(r.data['statut'], 'TRAITEE')
         examen.refresh_from_db()
         self.assertEqual(examen.valeur, 11)
+
+class GestionTest(TestCase):
+    def test_gestion(self):
+        call_command('seed')
+        c = APIClient()
+        r = c.post('/api/login/', {'identifiant': 'scolarite', 'mot_de_passe': 'scolarite123'}, format='json')
+        c.credentials(HTTP_AUTHORIZATION=f"Bearer {r.data['access']}")
+        etu = {'matricule': 'E009', 'prenom': 'A', 'nom': 'B', 'email': 'a9@example.com',
+               'nni': '9999999999', 'niveau': 'L3', 'filiere': 'DSI'}
+        self.assertEqual(c.post('/api/etudiants/', etu).status_code, 201)
+        self.assertEqual(c.post('/api/etudiants/', etu).status_code, 400)
+        data = c.get('/api/etudiants/').data
+        note = {'etudiant': data['etudiants'][-1]['id'], 'matiere': data['matieres'][0]['id'],
+                'type': 'EXAMEN', 'valeur': '12'}
+        self.assertEqual(c.post('/api/saisie-note/', note).status_code, 201)
+        self.assertEqual(c.post('/api/saisie-note/', note).status_code, 400)
+        self.assertEqual(c.post('/api/periodes/fermer/').status_code, 200)
+        self.assertFalse(c.get('/api/periodes/').data['ouverte'])

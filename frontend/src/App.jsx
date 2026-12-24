@@ -5,6 +5,8 @@ import { useAuth } from "./context/useAuth";
 import Login from "./pages/auth/Login";
 import EspaceEtudiant from "./pages/etudiant/EspaceEtudiant";
 import EspaceScolarite from "./pages/scolarite/EspaceScolarite";
+import GestionScolarite from "./pages/scolarite/GestionScolarite";
+import MotDePasse from "./pages/auth/MotDePasse";
 import "./espaces.css";
 
 function Accueil() {
@@ -16,8 +18,9 @@ function Accueil() {
         <span>{user?.prenom} {user?.nom}</span>
         <button onClick={logout}>Se déconnecter</button>
       </header>
+      {user && <MotDePasse />}
       {user?.role === "etudiant" && <EspaceEtudiant />}
-      {user?.role === "scolarite" && <EspaceScolarite />}
+      {user?.role === "scolarite" && <><EspaceScolarite /><GestionScolarite /></>}
       {!["etudiant", "scolarite"].includes(user?.role) && <p>Ce compte n’a pas d’espace.</p>}
     </div>
   );
