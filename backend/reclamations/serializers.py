@@ -4,12 +4,14 @@ from core.models import Note, Reclamation, PeriodeReclamation, Notification
 
 
 class NoteSerializer(serializers.ModelSerializer):
-    module = serializers.CharField(source='module.nom')
+    matiere = serializers.CharField(source='matiere.nom')
+    code_matiere = serializers.CharField(source='matiere.code')
+    module = serializers.CharField(source='matiere.module.nom')
     reclamation_statut = serializers.SerializerMethodField()
 
     class Meta:
         model = Note
-        fields = ['id', 'module', 'type', 'valeur', 'reclamation_statut']
+        fields = ['id', 'module', 'code_matiere', 'matiere', 'type', 'valeur', 'reclamation_statut']
 
     def get_reclamation_statut(self, note):
         r = getattr(note, 'reclamation', None)
@@ -17,7 +19,7 @@ class NoteSerializer(serializers.ModelSerializer):
 
 
 class ReclamationSerializer(serializers.ModelSerializer):
-    module = serializers.CharField(source='note.module.nom', read_only=True)
+    module = serializers.CharField(source='note.matiere.nom', read_only=True)
     type = serializers.CharField(source='note.type', read_only=True)
     etudiant = serializers.CharField(source='note.etudiant.matricule', read_only=True)
     note_actuelle = serializers.DecimalField(source='note.valeur', max_digits=4,

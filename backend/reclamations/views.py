@@ -18,7 +18,7 @@ class NotesView(generics.ListAPIView):
 
     def get_queryset(self):
         return (Note.objects.filter(etudiant=self.request.user.etudiant)
-                .select_related('module').order_by('module__nom', 'type'))
+                .select_related('matiere__module').order_by('matiere__module__nom', 'matiere__code', 'type'))
 
 
 class ReclamationListCreateView(generics.ListCreateAPIView):
@@ -31,7 +31,7 @@ class ReclamationListCreateView(generics.ListCreateAPIView):
 
     def get_queryset(self):
         u = self.request.user
-        qs = (Reclamation.objects.select_related('note__module', 'note__etudiant')
+        qs = (Reclamation.objects.select_related('note__matiere', 'note__etudiant')
               .order_by('-date_depot'))
         if hasattr(u, 'scolarite'):
             statut = self.request.query_params.get('statut')
@@ -44,7 +44,7 @@ class ReclamationListCreateView(generics.ListCreateAPIView):
         rec = serializer.save()
         Notification.objects.create(
             etudiant=rec.note.etudiant,
-            message=f"Votre réclamation ({rec.note.module.nom}) a bien été reçue.")
+            message=f"Votre réclamation ({rec.note.matiere.nom}) a bien été reçue.")
 
 
 class TraiterReclamationView(APIView):
@@ -53,7 +53,7 @@ class TraiterReclamationView(APIView):
     @transaction.atomic
     def patch(self, request, pk):
         rec = get_object_or_404(
-            Reclamation.objects.select_related('note__module', 'note__etudiant'), pk=pk)
+            Reclamation.objects.select_related('note__matiere', 'note__etudiant'), pk=pk)
         if rec.statut == 'TRAITEE':
             return Response({'detail': "Réclamation déjà traitée."}, status=400)
 
@@ -78,10 +78,10 @@ class TraiterReclamationView(APIView):
         rec.save()
 
         if note.valeur != ancienne:
-            msg = (f"Votre réclamation ({note.module.nom}) est traitée : "
+            msg = (f"Votre réclamation ({note.matiere.nom}) est traitée : "
                    f"la note passe de {ancienne} à {note.valeur}.")
         else:
-            msg = f"Votre réclamation ({note.module.nom}) est traitée : la note est inchangée."
+            msg = f"Votre réclamation ({note.matiere.nom}) est traitée : la note est inchangée."
         Notification.objects.create(etudiant=note.etudiant, message=msg)
         return Response(ReclamationSerializer(rec, context={'request': request}).data)
 

@@ -28,4 +28,5 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('reclamations.urls')),
+    path('api/', include('comptes.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
