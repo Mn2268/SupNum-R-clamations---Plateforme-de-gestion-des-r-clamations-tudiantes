@@ -1,0 +1,13 @@
+.espace header { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; padding: .75rem 1rem; background: #123a6b; color: #fff; }
+.espace header strong { margin-right: auto; }
+.espace main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+.espace h2 { margin: 1.5rem 0 .5rem; }
+.espace ul { padding-left: 1.2rem; }
+.espace .table { overflow-x: auto; }
+.espace table { width: 100%; border-collapse: collapse; background: #fff; }
+.espace th, .espace td { text-align: left; padding: .5rem; border-bottom: 1px solid #d5dde8; }
+.espace form, .espace article { background: #fff; padding: 1rem; margin: .75rem 0; border: 1px solid #d5dde8; }
+.espace label { display: block; margin-bottom: .75rem; }
+.espace textarea, .espace input { display: block; width: 100%; max-width: 30rem; padding: .4rem; font: inherit; }
+.espace button { padding: .4rem .8rem; margin-right: .5rem; background: #1d5fa8; color: #fff; border: 0; border-radius: 4px; }
+.espace .message { background: #fff4cc; padding: .75rem; }

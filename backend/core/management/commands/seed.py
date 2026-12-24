@@ -60,7 +60,7 @@ class Command(BaseCommand):
                 "module": Module.objects.get(code=mod)})
 
         for mat, code, type_, val in NOTES:
-            Note.objects.update_or_create(
+            Note.objects.get_or_create(
                 etudiant=Etudiant.objects.get(matricule=mat),
                 matiere=Matiere.objects.get(code=code), type=type_,
                 defaults={"valeur": val})
