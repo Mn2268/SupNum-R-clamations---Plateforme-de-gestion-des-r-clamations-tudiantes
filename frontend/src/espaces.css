@@ -1,13 +1,24 @@
-.espace header { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; padding: .75rem 1rem; background: #123a6b; color: #fff; }
-.espace header strong { margin-right: auto; }
-.espace main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
-.espace h2 { margin: 1.5rem 0 .5rem; }
-.espace ul { padding-left: 1.2rem; }
-.espace .table { overflow-x: auto; }
-.espace table { width: 100%; border-collapse: collapse; background: #fff; }
-.espace th, .espace td { text-align: left; padding: .5rem; border-bottom: 1px solid #d5dde8; }
-.espace form, .espace article { background: #fff; padding: 1rem; margin: .75rem 0; border: 1px solid #d5dde8; }
-.espace label { display: block; margin-bottom: .75rem; }
-.espace textarea, .espace input { display: block; width: 100%; max-width: 30rem; padding: .4rem; font: inherit; }
-.espace button { padding: .4rem .8rem; margin-right: .5rem; background: #1d5fa8; color: #fff; border: 0; border-radius: 4px; }
-.espace .message { background: #fff4cc; padding: .75rem; }
+.espace { --bleu: #14315c; --vert: #1f7a5c; --trait: #dbe2ec; min-height: 100vh; background: #f3f6fa; color: #1b2738; text-align: left; }
+.espace header { position: sticky; top: 0; z-index: 2; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; padding: .9rem max(1rem, calc((100% - 62rem) / 2)); background: var(--bleu); color: #fff; border-bottom: 4px solid var(--vert); }
+.espace header strong { margin-right: auto; font-size: 1.2rem; }
+.espace header button { background: transparent; border: 1px solid #ffffff80; }
+.espace main { max-width: 62rem; margin: 0 auto; padding: .75rem 1rem; }
+.espace h2 { margin: 1.75rem 0 .75rem; font-size: 1.25rem; color: var(--bleu); }
+.espace h3 { margin-bottom: .5rem; font-size: 1.05rem; }
+.espace ul { list-style: none; padding: 0; }
+.espace li { background: #fff; border: 1px solid var(--trait); border-radius: 8px; padding: .7rem 1rem; margin-bottom: .5rem; }
+.espace .table { overflow-x: auto; background: #fff; border: 1px solid var(--trait); border-radius: 10px; }
+.espace table { width: 100%; border-collapse: collapse; }
+.espace th { background: #e8eef7; color: var(--bleu); }
+.espace th, .espace td { text-align: left; padding: .75rem 1rem; border-bottom: 1px solid var(--trait); }
+.espace tbody tr:hover { background: #f7f9fc; }
+.espace form, .espace article { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .9rem 1.25rem; align-items: end; background: #fff; padding: 1.25rem; margin: .75rem 0; border: 1px solid var(--trait); border-radius: 10px; }
+.espace article { display: block; border-left: 4px solid var(--vert); }
+.espace article form { border: 0; padding: .75rem 0 0; margin: 0; }
+.espace form h3 { grid-column: 1 / -1; }
+.espace label { display: block; font-weight: 600; font-size: .9rem; }
+.espace input, .espace select, .espace textarea { display: block; width: 100%; margin-top: .3rem; padding: .55rem .7rem; font: inherit; font-weight: 400; background: #fff; color: inherit; border: 1px solid #b9c5d6; border-radius: 6px; }
+.espace button { justify-self: start; padding: .55rem 1.1rem; margin-right: .5rem; font: inherit; font-weight: 600; background: var(--vert); color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+.espace button:hover { filter: brightness(1.12); }
+.espace :focus-visible { outline: 3px solid #f2b134; outline-offset: 2px; }
+.espace .message { background: #fff6d6; border: 1px solid #edd58a; border-radius: 8px; padding: .8rem 1rem; }
