@@ -58,7 +58,7 @@ export default function EspaceScolarite() {
         <article key={r.id}>
           <h3>{r.etudiant}, {r.module} ({r.type.replace("_", " ").toLowerCase()})</h3>
           <p>{r.description}</p>
-          {r.photo && <a href={r.photo} target="_blank" rel="noreferrer">Voir la photo</a>}
+          {r.photo && <details><summary>Voir / masquer la photo</summary><img src={r.photo} alt="Copie jointe" style={{ maxWidth: "100%" }} /></details>}
           <p>Note actuelle : {r.note_actuelle}</p>
           {r.statut === "TRAITEE" ? <strong>Traitée</strong> : (
             <form onSubmit={(e) => {
