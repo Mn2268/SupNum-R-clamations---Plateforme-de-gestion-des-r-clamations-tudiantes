@@ -1,56 +1,40 @@
-﻿import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate,
-} from "react-router-dom";
-
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { useAuth } from "./context/useAuth";
 import Login from "./pages/auth/Login";
+import EspaceEtudiant from "./pages/etudiant/EspaceEtudiant";
+import EspaceScolarite from "./pages/scolarite/EspaceScolarite";
+import "./espaces.css";
 
-function SessionReady() {
+function Accueil() {
   const { user, logout } = useAuth();
-
   return (
-    <main className="login-page">
-      <section className="login-card">
-        <div className="login-header">
-          <div className="login-logo">SUPNUM</div>
-          <h1>Connexion réussie</h1>
-          <p>Votre session est active.</p>
-          {user?.email && <p>{user.email}</p>}
-        </div>
-
-        <button
-          className="login-button"
-          onClick={logout}
-        >
-          Se déconnecter
-        </button>
-      </section>
-    </main>
+    <div className="espace">
+      <header>
+        <strong>SupNum Réclamations</strong>
+        <span>{user?.prenom} {user?.nom}</span>
+        <button onClick={logout}>Se déconnecter</button>
+      </header>
+      {user?.role === "etudiant" && <EspaceEtudiant />}
+      {user?.role === "scolarite" && <EspaceScolarite />}
+      {!["etudiant", "scolarite"].includes(user?.role) && <p>Ce compte n’a pas d’espace.</p>}
+    </div>
   );
 }
 
-function App() {
+export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Login />} />
-
           <Route element={<ProtectedRoute />}>
-            <Route path="/session" element={<SessionReady />} />
+            <Route path="/session" element={<Accueil />} />
           </Route>
-
-          <Route path="/" element={<Navigate to="/session" replace />} />
-          <Route path="*" element={<Navigate to="/login" replace />} />
+          <Route path="*" element={<Navigate to="/session" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
   );
 }
-
-export default App;
